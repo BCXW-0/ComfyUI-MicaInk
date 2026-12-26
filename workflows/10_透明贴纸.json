@@ -1,0 +1,397 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "title": "选择有清晰主体的图片",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        414,
+        460
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2,
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 2,
+      "type": "UltralyticsDetectorProvider",
+      "title": "分割权重",
+      "pos": [
+        495,
+        0
+      ],
+      "size": [
+        414,
+        167
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [
+            1
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "widgets_values": [
+        "segm/person_yolov8m-seg.pt"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 3,
+      "type": "SegmDetectorCombined_v2",
+      "title": "多人合并 · 阈值与膨胀",
+      "pos": [
+        495,
+        253
+      ],
+      "size": [
+        414,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "segm_detector",
+          "type": "SEGM_DETECTOR",
+          "link": 1
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SegmDetectorCombined_v2"
+      },
+      "widgets_values": [
+        0.42,
+        0
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 4,
+      "type": "MicaMatte",
+      "title": "白边宽度 / 模糊",
+      "pos": [
+        495,
+        539
+      ],
+      "size": [
+        414,
+        244
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "soft",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "overlay",
+          "type": "IMAGE",
+          "links": [
+            5
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "links": [
+            6
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "sticker",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MicaMatte"
+      },
+      "widgets_values": [
+        12,
+        2
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "title": "检查中间结果",
+      "pos": [
+        495,
+        869
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "title": "保存 · cutout",
+      "pos": [
+        495,
+        1375
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Mica/10/cutout"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "title": "保存 · sticker",
+      "pos": [
+        495,
+        1881
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Mica/10/sticker"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      1,
+      3,
+      0,
+      "SEGM_DETECTOR"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      1,
+      "MASK"
+    ],
+    [
+      5,
+      4,
+      1,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      4,
+      2,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      4,
+      3,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01  原图",
+      "bounding": [
+        -20,
+        -120,
+        454,
+        616
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02  人像分割与贴纸",
+      "bounding": [
+        475,
+        -120,
+        454,
+        2457
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.66,
+      "offset": [
+        80,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}

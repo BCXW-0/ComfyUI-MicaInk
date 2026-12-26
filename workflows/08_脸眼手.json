@@ -1,0 +1,1396 @@
+{
+  "last_node_id": 18,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "title": "请选择 SDXL 动漫底模",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        414,
+        189
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5,
+            14,
+            23
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2,
+            3,
+            6,
+            15,
+            24
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7,
+            16,
+            25
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "sdxl.safetensors"
+      ],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 2,
+      "type": "MicaScript",
+      "title": "按标题顺序填写 · 一行一个变体",
+      "pos": [
+        495,
+        0
+      ],
+      "size": [
+        414,
+        680
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MicaScript"
+      },
+      "widgets_values": [
+        "1girl, solo, adult woman, navy coat, silver hair",
+        "harbor, lighthouse, windy, medium shot",
+        "anime illustration, delicate outlines, best quality",
+        "twilight, rim light",
+        ""
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "title": "正向条件",
+      "pos": [
+        495,
+        766
+      ],
+      "size": [
+        414,
+        230
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8,
+            17,
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "title": "负向条件",
+      "pos": [
+        495,
+        1082
+      ],
+      "size": [
+        414,
+        230
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            9,
+            18,
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "low quality, watermark, blurry, extra digits, text, signature"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "title": "请替换输入图 · 局修请右键画蒙版",
+      "pos": [
+        990,
+        0
+      ],
+      "size": [
+        414,
+        460
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "color": "#23433c",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 6,
+      "type": "UltralyticsDetectorProvider",
+      "title": "脸部框选",
+      "pos": [
+        1485,
+        0
+      ],
+      "size": [
+        414,
+        167
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "widgets_values": [
+        "bbox/99coins_anime_girl_face_box.pt"
+      ],
+      "color": "#443342",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 7,
+      "type": "FaceDetailer",
+      "title": "脸部 · 先看遮罩再调阈值",
+      "pos": [
+        1485,
+        253
+      ],
+      "size": [
+        414,
+        1289
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 7
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 10
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            11
+          ],
+          "slot_index": 3
+        },
+        {
+          "name": "DETAILER_PIPE",
+          "type": "DETAILER_PIPE",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 5
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer"
+      },
+      "widgets_values": [
+        448.0,
+        true,
+        768.0,
+        251225,
+        "fixed",
+        14,
+        5.0,
+        "euler",
+        "normal",
+        0.3,
+        8,
+        true,
+        true,
+        0.4,
+        8,
+        2.6,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        "",
+        1,
+        false,
+        16,
+        true,
+        true
+      ],
+      "color": "#443342",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 8,
+      "type": "MaskToImage",
+      "title": "脸部蒙版",
+      "pos": [
+        1485,
+        1628
+      ],
+      "size": [
+        414,
+        140
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#443342",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 9,
+      "type": "PreviewImage",
+      "title": "脸部检测复核",
+      "pos": [
+        1485,
+        1854
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#443342",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 10,
+      "type": "UltralyticsDetectorProvider",
+      "title": "双眼框选",
+      "pos": [
+        1980,
+        0
+      ],
+      "size": [
+        414,
+        167
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "widgets_values": [
+        "bbox/PitEyeDetailer-v2-seg.pt"
+      ],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 11,
+      "type": "FaceDetailer",
+      "title": "双眼 · 先看遮罩再调阈值",
+      "pos": [
+        1980,
+        253
+      ],
+      "size": [
+        414,
+        1289
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 19
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            20
+          ],
+          "slot_index": 3
+        },
+        {
+          "name": "DETAILER_PIPE",
+          "type": "DETAILER_PIPE",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 5
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer"
+      },
+      "widgets_values": [
+        448.0,
+        true,
+        768.0,
+        251225,
+        "fixed",
+        14,
+        5.0,
+        "euler",
+        "normal",
+        0.2,
+        8,
+        true,
+        true,
+        0.4,
+        8,
+        2.6,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        "",
+        1,
+        false,
+        16,
+        true,
+        true
+      ],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 12,
+      "type": "MaskToImage",
+      "title": "双眼蒙版",
+      "pos": [
+        1980,
+        1628
+      ],
+      "size": [
+        414,
+        140
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "title": "双眼检测复核",
+      "pos": [
+        1980,
+        1854
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 14,
+      "type": "UltralyticsDetectorProvider",
+      "title": "手部框选",
+      "pos": [
+        2475,
+        0
+      ],
+      "size": [
+        414,
+        167
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            28
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "widgets_values": [
+        "bbox/hand_yolov8s.pt"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 15,
+      "type": "FaceDetailer",
+      "title": "手部 · 先看遮罩再调阈值",
+      "pos": [
+        2475,
+        253
+      ],
+      "size": [
+        414,
+        1289
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 24
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 25
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 27
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 28
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            29
+          ],
+          "slot_index": 3
+        },
+        {
+          "name": "DETAILER_PIPE",
+          "type": "DETAILER_PIPE",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 5
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer"
+      },
+      "widgets_values": [
+        448.0,
+        true,
+        768.0,
+        251225,
+        "fixed",
+        14,
+        5.0,
+        "euler",
+        "normal",
+        0.35,
+        8,
+        true,
+        true,
+        0.4,
+        8,
+        2.6,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        "",
+        1,
+        false,
+        16,
+        true,
+        true
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 16,
+      "type": "MaskToImage",
+      "title": "手部蒙版",
+      "pos": [
+        2475,
+        1628
+      ],
+      "size": [
+        414,
+        140
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "title": "手部检测复核",
+      "pos": [
+        2475,
+        1854
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 18,
+      "type": "SaveImage",
+      "title": "保存 · details",
+      "pos": [
+        2475,
+        2360
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Mica/08/details"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      5,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      1,
+      0,
+      7,
+      1,
+      "MODEL"
+    ],
+    [
+      6,
+      1,
+      1,
+      7,
+      2,
+      "CLIP"
+    ],
+    [
+      7,
+      1,
+      2,
+      7,
+      3,
+      "VAE"
+    ],
+    [
+      8,
+      3,
+      0,
+      7,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      4,
+      0,
+      7,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      6,
+      0,
+      7,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      11,
+      7,
+      3,
+      8,
+      0,
+      "MASK"
+    ],
+    [
+      12,
+      8,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      7,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      1,
+      0,
+      11,
+      1,
+      "MODEL"
+    ],
+    [
+      15,
+      1,
+      1,
+      11,
+      2,
+      "CLIP"
+    ],
+    [
+      16,
+      1,
+      2,
+      11,
+      3,
+      "VAE"
+    ],
+    [
+      17,
+      3,
+      0,
+      11,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      4,
+      0,
+      11,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      10,
+      0,
+      11,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      20,
+      11,
+      3,
+      12,
+      0,
+      "MASK"
+    ],
+    [
+      21,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      11,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      1,
+      0,
+      15,
+      1,
+      "MODEL"
+    ],
+    [
+      24,
+      1,
+      1,
+      15,
+      2,
+      "CLIP"
+    ],
+    [
+      25,
+      1,
+      2,
+      15,
+      3,
+      "VAE"
+    ],
+    [
+      26,
+      3,
+      0,
+      15,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      4,
+      0,
+      15,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      28,
+      14,
+      0,
+      15,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      29,
+      15,
+      3,
+      16,
+      0,
+      "MASK"
+    ],
+    [
+      30,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      15,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01  底模与风格",
+      "bounding": [
+        -20,
+        -120,
+        454,
+        345
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02  主体 / 场景 / 质感 / 逐行变体 / 排除",
+      "bounding": [
+        475,
+        -120,
+        454,
+        1468
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03  图像入口",
+      "bounding": [
+        970,
+        -120,
+        454,
+        616
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04  脸部检测与修复",
+      "bounding": [
+        1465,
+        -120,
+        454,
+        2430
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05  双眼检测与修复",
+      "bounding": [
+        1960,
+        -120,
+        454,
+        2430
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "06  手部检测与修复",
+      "bounding": [
+        2455,
+        -120,
+        454,
+        2936
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.66,
+      "offset": [
+        80,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}

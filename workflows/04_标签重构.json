@@ -1,0 +1,621 @@
+{
+  "last_node_id": 10,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "title": "请选择 SDXL 动漫底模",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        414,
+        189
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4,
+            5
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            11
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "sdxl.safetensors"
+      ],
+      "color": "#223345",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "title": "只用单图",
+      "pos": [
+        495,
+        0
+      ],
+      "size": [
+        414,
+        460
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 3,
+      "type": "WDTimmTagger",
+      "title": "本地标签 · 禁用评级",
+      "pos": [
+        495,
+        546
+      ],
+      "size": [
+        414,
+        365
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "DICT",
+          "type": "DICT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WDTimmTagger"
+      },
+      "widgets_values": [
+        "wd-vit-large-tagger-v3",
+        "auto",
+        0.35,
+        0.75,
+        false,
+        "watermark, signature, text",
+        1
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 4,
+      "type": "MicaScript",
+      "title": "第二栏自动接入标签",
+      "pos": [
+        495,
+        997
+      ],
+      "size": [
+        414,
+        680
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "scene"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MicaScript"
+      },
+      "widgets_values": [
+        "anime illustration",
+        "",
+        "best quality",
+        "morning sunlight",
+        ""
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "title": "正向条件",
+      "pos": [
+        495,
+        1763
+      ],
+      "size": [
+        414,
+        230
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "title": "负向条件",
+      "pos": [
+        495,
+        2079
+      ],
+      "size": [
+        414,
+        230
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "blurry, watermark, text"
+      ],
+      "color": "#30334a",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 7,
+      "type": "EmptyLatentImage",
+      "title": "竖幅",
+      "pos": [
+        990,
+        0
+      ],
+      "size": [
+        414,
+        211
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1216,
+        1
+      ],
+      "color": "#23433c",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "title": "固定种子 · 调整末项重绘幅度",
+      "pos": [
+        990,
+        297
+      ],
+      "size": [
+        414,
+        409
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        251225,
+        "fixed",
+        24,
+        5.5,
+        "euler_ancestral",
+        "normal",
+        1
+      ],
+      "color": "#23433c",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 9,
+      "type": "VAEDecodeTiled",
+      "title": "分块解码",
+      "pos": [
+        990,
+        792
+      ],
+      "size": [
+        414,
+        266
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ],
+      "color": "#23433c",
+      "bgcolor": "#19232d"
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "title": "保存 · final",
+      "pos": [
+        990,
+        1144
+      ],
+      "size": [
+        414,
+        420
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Mica/04/final"
+      ],
+      "color": "#23433c",
+      "bgcolor": "#19232d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      1,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      5,
+      1,
+      1,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      1,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      5,
+      0,
+      8,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      6,
+      0,
+      8,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      7,
+      0,
+      8,
+      3,
+      "LATENT"
+    ],
+    [
+      10,
+      8,
+      0,
+      9,
+      0,
+      "LATENT"
+    ],
+    [
+      11,
+      1,
+      2,
+      9,
+      1,
+      "VAE"
+    ],
+    [
+      12,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01  底模与风格",
+      "bounding": [
+        -20,
+        -120,
+        454,
+        345
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02  反推参考",
+      "bounding": [
+        475,
+        -120,
+        454,
+        2465
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03  重新构图",
+      "bounding": [
+        970,
+        -120,
+        454,
+        1720
+      ],
+      "color": "#488889",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.66,
+      "offset": [
+        80,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}
